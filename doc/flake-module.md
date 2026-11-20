@@ -5,18 +5,49 @@
 
 ## 导出
 
+两层：**角色**（一台机器长什么样）和**叶子**（一个关注点）。
+
 | Output | 内容 |
 |---|---|
-| `nixosModules.desktop` | NixOS 侧的桌面：选项树、sops、`hosts/common/{core,optional,packages}` |
-| `nixosModules.impermanence` / `.swap` | 依赖主机布局（`/persist`）的模块，不放进 `desktop` |
-| `homeManagerModules.default` | home 侧的桌面：`home/common/{core,optional}` |
+| `nixosModules.roles.{desktop,server}` | 组合好的角色；`nixosModules.desktop` 是 desktop 的旧名字 |
+| `nixosModules.base` | 角色无关基座：时区、locale、nix 设置、zsh、stateVersion |
+| `nixosModules.net.{networkd,networkmanager}` | 二选一的网络栈 |
+| `nixosModules.display.{x11,niri,dms,fcitx5,valent}` | 显示服务与桌面组件 |
+| `nixosModules.packages.*` | 包组；`system-cli` / `network-tools` 对无头机友好，`system-gui` / `browsers` / `remote-desktop` 不是 |
+| `nixosModules.optional.*` | ssh、sing-box、wireguard、security-hardening、programs、impermanence、swap、wireshark |
+| `homeManagerModules.{core,editor,desktop,ssh}` | home 侧的叶子；`default` 是桌面那套的旧名字 |
 | `overlays.default` | `nur` + 从 `nixpkgs-unstable` 取的编码代理（`opencode-unstable` 等） |
-| `lib.mkModules` | 完整桌面：上面这些 + disko / lanzaboote / sops-nix / home-manager 接线 |
+| `lib.mkModules` | 完整机器：叶子/角色 + disko / lanzaboote / sops-nix / home-manager 接线 |
 | `lib.mkDotfilesModule` | 只有选项树，给自带模块列表的配置（测试 VM、容器镜像）用 |
 | `templates.deployment` | 消费者骨架，`nix flake init -t <repo>#deployment` |
 
 本仓库自己的 `nixosConfigurations` 也走 `lib.mkModules`，所以导出接口不会被"只在自己身上
 能用"的假设养坏：改坏 builder 会立刻让本机配置无法求值。
+
+## 角色与叶子
+
+`lib.mkModules` 接受 `role` 或 `modules`，二者只能用一个：
+
+```nix
+# 预设：desktop（本仓库的形态）或 server（无头）
+mkModules { role = "server"; hostName = "devbox"; users.agent = { }; }
+
+# 显式：按名字挑叶子，覆盖预设
+mkModules {
+  hostName = "custom"; users.agent = { };
+  modules = {
+    base     = true;                          # 默认 true
+    net      = [ "networkd" ];                # 默认 ["networkd"]
+    display  = [ ];                           # 默认 []
+    packages = [ "dev" "ai" ];                # 默认 ["system-cli"]
+    optional = [ "ssh" ];                     # 默认 ["ssh"]
+    home     = [ "core" ];                    # 默认 ["core"]
+  };
+}
+```
+
+叶子只读 `dotfiles.*`，互不 import；角色只 import 叶子，不写配置。新增一台机器写一个
+角色或一份 `modules` 列表即可，不需要改任何叶子。
 
 ## `dotfiles.*` 选项
 

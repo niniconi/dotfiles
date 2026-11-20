@@ -45,11 +45,15 @@ Renaming or deleting these breaks the build, because home-manager resolves them 
   `flake.nix`. The real values live in `hosts/hosts.nix` (`diskDevice`,
   `users.<name>.{home,passwordFile}`); `hostName`/`userName` are derived in `flake.nix` from the
   `"<user>@<host>"` configuration keys and published as `dotfiles.*` options. Trust code over docs.
-- The desktop is two aggregate modules: `modules/nixos/desktop.nix` and
-  `modules/home/default.nix`. A host imports the former, a user the latter; neither is where a
-  machine's hardware, bootloader or accounts belong (see `templates/deployment/host.nix`).
-  `lib/default.nix` assembles both for a consuming flake, and this repository's own hosts go
-  through the same builders so the two paths cannot drift.
+- A machine is a **role**: `modules/nixos/{desktop,server}.nix` for the NixOS side and a home
+  set from `modules/home/{core,editor,desktop,ssh}.nix`. A role only imports leaves and writes
+  no configuration; the leaves (`hosts/common/{base,net,display}`, `hosts/common/packages/*`,
+  `hosts/common/optional/*`) each hold one concern, read `dotfiles.*` and never import one
+  another. Neither is where a machine's hardware, bootloader or accounts belong (see
+  `templates/deployment/host.nix`). `lib/default.nix` assembles role + leaves for a consuming
+  flake, and this repository's own hosts go through the same builder so the two cannot drift.
+  `hosts/common/core` is now only a compatibility aggregator over base + display/x11 +
+  net/networkmanager; new code should import the leaves it needs.
 - Only `ranger/plugins/ranger_devicon` is a real git submodule. `.gitmodules` still lists
   removed zsh/powerlevel10k entries (prompt moved to starship) — stale, ignore. `git mv` does
   not update the submodule's section name in `.gitmodules`, only its `path`.
@@ -64,10 +68,11 @@ Renaming or deleting these breaks the build, because home-manager resolves them 
 | `nixosConfigurations.nixos-oci` | the desktop as a container filesystem |
 | `nixosConfigurations.nixos-vm` | standalone QEMU test VM |
 | `nixosConfigurations.nixos-vm-mini` | the same VM without `oversizedPackages` |
-| `nixosModules.{desktop,impermanence,swap}` | the NixOS half of the desktop, for another flake |
-| `homeManagerModules.default` | the home half of the desktop |
+| `nixosModules.roles.{desktop,server}` | the NixOS half of a whole machine, for another flake |
+| `nixosModules.{base,net.*,display.*,packages.*,optional.*}` | the leaves a role is built from |
+| `homeManagerModules.{core,editor,desktop,ssh}` | the home leaves; `default` is the desktop set |
 | `overlays.default` | `nur` plus the unstable coding agents |
-| `lib.{mkModules,mkDotfilesModule}` | builders: full desktop, or the option tree alone |
+| `lib.{mkModules,mkDotfilesModule}` | builders: a whole machine (role or leaves), or the option tree alone |
 | `templates.flutter` | `nix flake init -t ...#flutter` |
 | `templates.deployment` | `nix flake init -t ...#deployment` |
 
