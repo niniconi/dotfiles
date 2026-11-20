@@ -37,6 +37,7 @@ let
       valent = ../hosts/common/optional/valent.nix;
     };
     packages = {
+      system = ../hosts/common/packages/system;
       system-cli = ../hosts/common/packages/system-cli;
       system-gui = ../hosts/common/packages/system-gui;
       network = ../hosts/common/packages/network;
@@ -130,7 +131,7 @@ let
     };
 in
 {
-  inherit roles mkDotfilesModule;
+  inherit roles leaf mkDotfilesModule;
 
   # The whole machine, wired the way this repository's own hosts are. `role`
   # picks a preset; `modules` names leaves explicitly and overrides the preset.

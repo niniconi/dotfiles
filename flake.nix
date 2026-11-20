@@ -103,56 +103,12 @@
       nixosModules = {
         roles = builtins.mapAttrs (_: role: role.nixos) self.lib.roles;
         desktop = self.lib.roles.desktop.nixos;
-
         base = ./hosts/common/base;
-        net = {
-          networkd = ./hosts/common/net/networkd.nix;
-          networkmanager = ./hosts/common/net/networkmanager.nix;
-        };
-        display = {
-          x11 = ./hosts/common/display/x11.nix;
-          niri = ./hosts/common/optional/niri.nix;
-          dms = ./hosts/common/optional/dms.nix;
-          fcitx5 = ./hosts/common/optional/input-method.nix;
-          valent = ./hosts/common/optional/valent.nix;
-        };
-        packages = {
-          system-cli = ./hosts/common/packages/system-cli;
-          system-gui = ./hosts/common/packages/system-gui;
-          system = ./hosts/common/packages/system;
-          network = ./hosts/common/packages/network;
-          network-tools = ./hosts/common/packages/network-tools;
-          browsers = ./hosts/common/packages/browsers;
-          remote-desktop = ./hosts/common/packages/remote-desktop;
-          dev = ./hosts/common/packages/dev;
-          docs = ./hosts/common/packages/docs;
-          security = ./hosts/common/packages/security;
-          gui = ./hosts/common/packages/gui;
-          virtual = ./hosts/common/packages/virtual;
-          ai = ./hosts/common/packages/ai;
-          mobile = ./hosts/common/packages/mobile;
-          fonts = ./hosts/common/packages/fonts.nix;
-          oversized = ./hosts/common/packages/oversized.nix;
-          nixpkgs-config = ./hosts/common/packages/nixpkgs-config.nix;
-        };
-        optional = {
-          ssh = ./hosts/common/optional/ssh.nix;
-          sing-box = ./hosts/common/optional/sing-box.nix;
-          wireguard = ./hosts/common/optional/wireguard.nix;
-          security-hardening = ./hosts/common/optional/security-hardening.nix;
-          programs = ./hosts/common/optional/programs.nix;
-          impermanence = ./hosts/common/optional/impermanence.nix;
-          swap = ./hosts/common/optional/swap.nix;
-          wireshark = ./hosts/common/optional/wireshark.nix;
-        };
-      };
+      }
+      // builtins.removeAttrs self.lib.leaf [ "home" ];
 
-      homeManagerModules = {
+      homeManagerModules = self.lib.leaf.home // {
         default = ./modules/home/default.nix;
-        core = ./modules/home/core.nix;
-        editor = ./modules/home/editor.nix;
-        desktop = ./modules/home/desktop.nix;
-        ssh = ./modules/home/ssh.nix;
       };
 
       overlays.default = overlays;
