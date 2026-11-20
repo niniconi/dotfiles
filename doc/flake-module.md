@@ -118,3 +118,6 @@ dotfiles.profiles.<host> = {
   用户的 `home.nix` 不要写它们。
 - home 模块通过 `osConfig.dotfiles.*` 读 NixOS 侧的值，因此 home-manager 必须以
   NixOS 模块的方式使用（`useGlobalPkgs = true`），独立 home-manager 不支持。
+- **`role = "server"` 带 `security-hardening`**，它设 `users.mutableUsers = false`。所以每个
+  用户要么给 `passwordFile`，要么在主机模块里设 `users.allowNoPasswordLogin = true`，否则
+  构建期会撞 "Neither the root account nor any wheel user has a password" 断言。
