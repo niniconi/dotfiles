@@ -38,7 +38,7 @@
 | Hyprland | 动态平铺式 Wayland 合成器 | [文档](./doc/hyprland.md) |
 | Tmux | 终端复用器 | [文档](./doc/tmux.md) |
 | Kitty | GPU 加速终端 | - |
-| Ranger | 终端文件管理器 | - |
+| Yazi | 终端文件管理器 | - |
 
 ## 安装
 

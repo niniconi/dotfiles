@@ -19,7 +19,7 @@ permanent line and no path-ownership split.
 
 Renaming or deleting these breaks the build, because home-manager resolves them by path:
 
-- `hyprland/`, `kitty/`, `niri/`, `ranger/`, `tmux/`, `neovim/` — each is deployed by the
+- `hyprland/`, `kitty/`, `niri/`, `tmux/`, `neovim/`, `yazi/` — each is deployed by the
   matching `home/common/optional/<name>.nix` via `xdg.configFile."x".source = ../../../<dir>`.
 - `hosts/common/packages/dev/lsp.nix`, `hosts/common/packages/dev/lua.nix` and
   `home/common/optional/neovim.nix` — imported by `hosts/common/packages/dev/default.nix`
@@ -28,7 +28,7 @@ Renaming or deleting these breaks the build, because home-manager resolves them 
 
 ## Layout gotchas
 
-- Raw dotfile dirs live at repo root (`kitty/`, `neovim/`, `niri/`, `tmux/`, `ranger/`,
+- Raw dotfile dirs live at repo root (`kitty/`, `neovim/`, `niri/`, `tmux/`, `yazi/`,
   `hyprland/`, ...) and hold the XDG directory verbatim, so `niri/config.kdl` is
   `~/.config/niri/config.kdl`. home-manager deploys them via
   `xdg.configFile."x".source = ../../../<dir>` in `home/common/optional/*.nix`.
@@ -54,9 +54,9 @@ Renaming or deleting these breaks the build, because home-manager resolves them 
   flake, and this repository's own hosts go through the same builder so the two cannot drift.
   `hosts/common/core` is now only a compatibility aggregator over base + display/x11 +
   net/networkmanager; new code should import the leaves it needs.
-- Only `ranger/plugins/ranger_devicon` is a real git submodule. `.gitmodules` still lists
-  removed zsh/powerlevel10k entries (prompt moved to starship) — stale, ignore. `git mv` does
-  not update the submodule's section name in `.gitmodules`, only its `path`.
+- No git submodule is in use. `.gitmodules` still lists removed zsh/powerlevel10k entries
+  (prompt moved to starship) — stale, ignore. `git mv` does not update the submodule's section
+  name in `.gitmodules`, only its `path`.
 - `.stylua.toml` (2-space, 120 cols) applies to Lua under `neovim/`.
 
 ## Flake outputs

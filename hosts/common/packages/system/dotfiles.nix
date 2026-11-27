@@ -4,7 +4,6 @@
 
 {
   environment.systemPackages = with pkgs; [
-    ranger
     kitty
     neovim
     # xterm-kitty terminfo: fixes zsh line editing over SSH from kitty

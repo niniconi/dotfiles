@@ -6,7 +6,7 @@
     ../../home/common/optional/kitty.nix
     ../../home/common/optional/niri.nix
     ../../home/common/optional/hyprland.nix
-    ../../home/common/optional/ranger.nix
+    ../../home/common/optional/yazi.nix
     ../../home/common/optional/firefox.nix
   ];
 }
