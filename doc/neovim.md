@@ -122,13 +122,15 @@ lsp/
 | `<leader>ts` | 切换测试摘要 |
 | `<leader>to` | 切换输出面板 |
 
-### Git (fugitive / lazygit)
+### Git (fugitive / lazygit / diffview)
 
 | 快捷键 | 操作 |
 |--------|------|
 | `<leader>gg` | 打开 Git 状态窗口（fugitive） |
 | `<leader>gl` | 提交历史 |
 | `<leader>gL` | 打开/关闭 lazygit |
+| `<leader>gv` | 打开 diffview（对比当前 index） |
+| `<leader>gV` | 当前文件的提交历史 |
 
 ### Git (Gitsigns)
 
@@ -141,7 +143,6 @@ lsp/
 | `<leader>hp` | 预览 hunk |
 | `<leader>hb` | blame 当前行 |
 | `<leader>hB` | blame 全文件 |
-| `<leader>hd` | 与 index 对比 |
 | `<leader>hS` | 暂存整个缓冲区 |
 | `<leader>hR` | 重置整个缓冲区 |
 | `<leader>hi` | 内联预览 hunk |

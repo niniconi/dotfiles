@@ -36,6 +36,12 @@ require("lazy").setup({
       require("plugins.gitsigns").setup()
     end,
   },
+  {
+    "sindrets/diffview.nvim",
+    config = function()
+      require("plugins.diffview").setup()
+    end,
+  },
   { "HiPhish/rainbow-delimiters.nvim" },
 
   {

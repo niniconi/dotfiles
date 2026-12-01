@@ -131,6 +131,8 @@ keyset("n", "<leader>gl", ":Git log<CR>", opts.default("Git log"))
 keyset("n", "<leader>gL", function()
   Snacks.terminal.toggle("lazygit", { interactive = true })
 end, opts.default("Toggle lazygit"))
+keyset("n", "<leader>gv", ":DiffviewOpen<CR>", opts.default("Open diffview"))
+keyset("n", "<leader>gV", ":DiffviewFileHistory %<CR>", opts.default("File history"))
 
 --
 -- gitsigns keymaps
@@ -156,7 +158,6 @@ keyset("v", "<leader>hr", ":Gitsigns reset_hunk<CR>", opts.default("Reset hunk v
 keyset("n", "<leader>hp", ":Gitsigns preview_hunk<CR>", opts.default("Preview hunk"))
 keyset("n", "<leader>hb", ":Gitsigns blame_line<CR>", opts.default("Blame line"))
 keyset("n", "<leader>hB", ":Gitsigns blame<CR>", opts.default("Blame full screen"))
-keyset("n", "<leader>hd", ":Gitsigns diffthis<CR>", opts.default("Diff against index"))
 keyset("n", "<leader>hS", ":Gitsigns stage_buffer<CR>", opts.default("Stage buffer"))
 keyset("n", "<leader>hR", ":Gitsigns reset_buffer<CR>", opts.default("Reset buffer"))
 keyset("n", "<leader>hi", ":Gitsigns preview_hunk_inline<CR>", opts.default("Preview hunk inline"))
