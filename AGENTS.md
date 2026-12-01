@@ -197,6 +197,14 @@ Required order before every commit: **statix -> deadnix -> nixfmt -> stylua -> g
   (`vim.lsp.buf_request`) or the editing feature you actually need, and read
   `~/.local/state/nvim/lsp.log` for server stderr.
 - Neovim plugin versions are intentionally unlocked — do not generate `lazy-lock.json`.
+- Terminal pane snapshots (herdr `pane read`, tmux `capture-pane`) cannot see alternate-screen
+  content, so a harness that needs to inspect what Neovim has actually rendered should use
+  `neovim/scripts/dump-screen.lua` (deployed at `~/.config/nvim/scripts/dump-screen.lua`).
+  A harness may run it only when all three hold: it can execute commands inside a Neovim pane,
+  `nvim` is available in its own environment, and the user explicitly asked it to help debug.
+  Run `:luafile ~/.config/nvim/scripts/dump-screen.lua` in the target pane, then read
+  `/tmp/nvim-screen.txt`; set `vim.g.screen_dump_path` first to change the output path. The dump
+  captures line numbers, folds, indent guides and virtual text that no raw buffer read would show.
 
 ## dms-shell
 
