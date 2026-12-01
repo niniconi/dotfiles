@@ -122,6 +122,14 @@ lsp/
 | `<leader>ts` | 切换测试摘要 |
 | `<leader>to` | 切换输出面板 |
 
+### Git (fugitive / lazygit)
+
+| 快捷键 | 操作 |
+|--------|------|
+| `<leader>gg` | 打开 Git 状态窗口（fugitive） |
+| `<leader>gl` | 提交历史 |
+| `<leader>gL` | 打开/关闭 lazygit |
+
 ### Git (Gitsigns)
 
 | 快捷键 | 操作 |

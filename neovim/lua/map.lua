@@ -124,6 +124,15 @@ keyset("n", "<leader>cC", crates.open_crates_io, opts.default("Open crates.io"))
 keyset("n", "<leader>cL", crates.open_lib_rs, opts.default("Open lib.rs"))
 
 --
+-- git keymaps
+--
+keyset("n", "<leader>gg", ":Git<CR>", opts.default("Git status"))
+keyset("n", "<leader>gl", ":Git log<CR>", opts.default("Git log"))
+keyset("n", "<leader>gL", function()
+  Snacks.terminal.toggle("lazygit", { interactive = true })
+end, opts.default("Toggle lazygit"))
+
+--
 -- gitsigns keymaps
 --
 keyset("n", "]c", function()
