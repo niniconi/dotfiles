@@ -95,6 +95,12 @@ require("lazy").setup({
       require("plugins.treesitter").setup()
     end,
   },
+  {
+    "nvim-treesitter/nvim-treesitter-context",
+    config = function()
+      require("plugins.treesitter-context").setup()
+    end,
+  },
 
   --colorcheme
   { "folke/tokyonight.nvim" },
