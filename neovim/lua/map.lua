@@ -166,3 +166,13 @@ keyset("n", "<leader>tb", ":Gitsigns toggle_current_line_blame<CR>", opts.defaul
 keyset("n", "<leader>tw", ":Gitsigns toggle_word_diff<CR>", opts.default("Toggle word diff"))
 keyset("n", "<leader>tn", ":Gitsigns toggle_numhl<CR>", opts.default("Toggle num highlight"))
 keyset("n", "<leader>tl", ":Gitsigns toggle_linehl<CR>", opts.default("Toggle line highlight"))
+
+--
+-- trouble keymaps
+--
+keyset("n", "<leader>xx", ":Trouble diagnostics toggle<CR>", opts.default("Diagnostics"))
+keyset("n", "<leader>xX", ":Trouble diagnostics toggle filter.buf=0<CR>", opts.default("Buffer diagnostics"))
+keyset("n", "<leader>xs", ":Trouble symbols toggle focus=false<CR>", opts.default("Document symbols"))
+keyset("n", "<leader>xl", ":Trouble lsp toggle focus=false win.position=right<CR>", opts.default("LSP references"))
+keyset("n", "<leader>xL", ":Trouble loclist toggle<CR>", opts.default("Location list"))
+keyset("n", "<leader>xQ", ":Trouble qflist toggle<CR>", opts.default("Quickfix list"))

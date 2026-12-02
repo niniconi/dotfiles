@@ -152,6 +152,17 @@ lsp/
 | `<leader>tn` | 切换行号高亮 |
 | `<leader>tl` | 切换行高亮 |
 
+### Trouble (诊断 / LSP 列表)
+
+| 快捷键 | 操作 |
+|--------|------|
+| `<leader>xx` | 诊断列表 |
+| `<leader>xX` | 当前 buffer 的诊断 |
+| `<leader>xs` | 文档符号 |
+| `<leader>xl` | LSP 定义 / 引用等 |
+| `<leader>xL` | 位置列表 |
+| `<leader>xQ` | quickfix 列表 |
+
 ### Rust Crates
 
 | 快捷键 | 操作 |

@@ -42,6 +42,7 @@ require("lazy").setup({
       require("plugins.diffview").setup()
     end,
   },
+  { "folke/trouble.nvim", opts = {}, cmd = "Trouble" },
   { "HiPhish/rainbow-delimiters.nvim" },
 
   {
