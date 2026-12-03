@@ -1,6 +1,11 @@
 # firefox - Firefox browser with extensions
 
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   programs.firefox = {
@@ -51,6 +56,7 @@
         hacktools
         noscript
         floccus
+        pywalfox
       ];
 
       search = {
@@ -133,4 +139,12 @@
     BROWSER = "firefox";
     MOZ_USE_XINPUT2 = "1";
   };
+
+  # Pywalfox reads the pywal-standard path, while DMS writes its own file so
+  # it never clobbers a real pywal palette. Link them once per generation;
+  # the target is rewritten by DMS on every wallpaper/theme change.
+  home.activation.linkDmsPywalfoxColors = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    mkdir -p "$HOME/.cache/wal"
+    ln -sfn "$HOME/.cache/wal/dank-pywalfox.json" "$HOME/.cache/wal/colors.json"
+  '';
 }

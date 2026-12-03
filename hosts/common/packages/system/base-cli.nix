@@ -39,6 +39,8 @@
     # dev helper CLI
     lazygit
     onefetch
+    # DMS generates Pywalfox colours when this CLI is on PATH
+    pywalfox-native
     # HTTP/gRPC clients
     httpie
     posting
