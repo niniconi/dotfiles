@@ -124,6 +124,12 @@
       };
 
       settings = {
+        # Clean new tab page: no sponsored tiles or frequently-visited sites.
+        "browser.newtabpage.activity-stream.showSponsored" = false;
+        "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
+        "browser.newtabpage.activity-stream.feeds.topsites" = false;
+        "browser.newtabpage.activity-stream.feeds.section.topstories" = false;
+
         # HTTPS only mode
         "dom.security.https_only_mode" = true;
 
