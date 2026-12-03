@@ -124,6 +124,9 @@
       };
 
       settings = {
+        # Hide the bookmarks toolbar; Ctrl+Shift+B toggles it back on demand.
+        "browser.toolbars.bookmarks.visibility" = "never";
+
         # Clean new tab page: no sponsored tiles or frequently-visited sites.
         "browser.newtabpage.activity-stream.showSponsored" = false;
         "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
