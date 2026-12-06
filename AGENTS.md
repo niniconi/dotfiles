@@ -34,9 +34,9 @@ Renaming or deleting these breaks the build, because home-manager resolves them 
   `xdg.configFile."x".source = ../../../<dir>` in `home/common/optional/*.nix`.
   Deleting or renaming those dirs breaks the build — see Branches. Note the repo dir name
   is not always the XDG one: `hyprland/` lands on `hypr`, `neovim/` on `nvim`.
-- `chromium/`, `gtk/`, `dms/`, `termux/`, `wallpaper/` and `doc/` are not deployed by any
-  module. The first four are kept as the source of record for settings that no NixOS module
-  installs; `doc/` is Chinese prose that `README.md` links to.
+- `chromium/`, `dms/`, `termux/`, `wallpaper/` and `doc/` are not deployed by any module.
+  The first four are kept as the source of record for settings that no NixOS module installs;
+  `doc/` is Chinese prose that `README.md` links to.
 - **Generated output does not belong in this repository** — home-manager deploying a file there
   takes the path, and the generator can no longer write its own. dms-shell writes
   `neovim/lua/plugins/dankcolors.lua`, `niri/dms/`, `kitty/dank-theme.conf`,
