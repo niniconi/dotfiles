@@ -70,6 +70,7 @@
         ".pub-cache"
         # Firefox
         ".config/mozilla"
+        ".mozilla"
         # DMS Shell
         ".config/DankMaterialShell"
         ".config/niri/dms"
