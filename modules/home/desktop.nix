@@ -8,5 +8,6 @@
     ../../home/common/optional/hyprland.nix
     ../../home/common/optional/yazi.nix
     ../../home/common/optional/firefox.nix
+    ../../home/common/optional/gtk.nix
   ];
 }

@@ -11,5 +11,7 @@
     logseq
     # markdown editor (GTK4, lightweight)
     apostrophe
+    # DMS sets gtk-theme=adw-gtk3 when following the wallpaper palette
+    adw-gtk3
   ];
 }
